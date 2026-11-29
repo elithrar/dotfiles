@@ -6,7 +6,7 @@ Identify the authoritative model/part revision, units, material, process, intend
 
 Derive views from that model where available. Declare first- or third-angle projection consistently; align orthographic views and use sections/details to reveal hidden features. Use an auxiliary view for true shape when needed. An isometric/perspective view can orient the reader but must not substitute for measurable geometry. Do not infer exact dimensions from a pretty render. Define vehicle or operator left and right independently of the observer. On panel overlays, locate pieces to real geometry and label fit-up estimates; loose rectangles are not placement instructions.
 
-Use the project’s dimensional units consistently and state them once in the title block. Use upright Berkeley Mono Regular for this owner’s mechanical sheets unless the project specifies different lettering.
+Use the project’s dimensional units consistently and state them once in the title block. Apply the [owner’s lettering convention](standards.md#owner-specific-conventions).
 
 Use one scale for related views whenever practical. A request for one scale throughout includes sections and pictorials. Lay out those views without resizing them individually, using parallel projection for pictorials. If the brief allows a detail at a different scale, label that scale at the view.
 
