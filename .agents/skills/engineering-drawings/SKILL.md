@@ -13,7 +13,7 @@ Establish the intended use and accepted baseline before drawing: functional sche
 
 - For wiring and termination work, read [electrical](references/electrical.md).
 - For housings, physical parts, and 2D views of 3D parts, read [mechanical](references/mechanical.md).
-- For Australian work, engineering-firm note examples, owner standards or a compliance claim, consult [standards and drawing examples](references/standards.md).
+- For Australian work, engineering-firm examples, owner conventions or a compliance claim, consult [standards and drawing examples](references/standards.md).
 
 Reuse known inputs. Ask only for missing information that controls the next consequential decision. Mark unresolved information where it affects interpretation; continue independent work. A concept may omit unresolved details if clearly limited; a build/inspection drawing may not silently depend on them.
 
@@ -23,6 +23,19 @@ Reuse known inputs. Ask only for missing information that controls the next cons
 2. Establish exact parts and their interfaces before committing a termination layout; establish current model geometry before dimensioning a part. Keep manufacturer markings, assigned identifiers, measured values, specified values, calculations, and assumptions distinguishable.
 3. Maintain a compact controlling specification: terminal-to-terminal schedule for wiring; model/dimension/feature requirements for parts; BOM for assemblies. Derive artwork and callouts from it, but verify the export independently rather than trusting the generator's declarations.
 4. Trace consequential values to primary technical data or reproducible calculations. A receipt establishes what was purchased, not the applicable hardware revision, pinout, fit, or rating. Do not invent missing dimensions, tolerances, component limits, or approvals.
+
+## House rules
+
+- Keep issued BOM item numbers with their parts. A deletion leaves a gap in the numbering. Assign a fresh number to a new part by default. Compare surviving BOM rows and their callouts with the previous issue.
+- On disconnect terminals, identify the wire on each occupied side. Draw any bridge on the verified physical side of the break. Trace the strip with the disconnect open. Where both schematic and termination views are supplied, they must agree on which terminals remain common.
+- In a revision entry, name the affected item, what changed and why. A reader should understand the change from the new sheet alone. For a wording change, describe the instruction that changed. Use the recorded reason or flag it for confirmation.
+
+## When the drawing includes these features
+
+- **Separated devices or cable ends.** Where a relay coil and its contacts appear in different locations, put each contact's sheet and zone beside the coil and a return reference beside each contact. For a cable between enclosures, give both termination drawings and sheets in the cable schedule, and reference the schedule at each end. Trace from either end.
+- **Alterations.** At each affected connection, identify existing work to retain or remove, new work and future work where present. Mark existing details awaiting field confirmation. Where responsibility is split, distinguish who supplies, mounts and connects each item. State the agreed scope and flag responsibilities the source leaves unspecified. Use paired existing and proposed views if an overlay obscures the change.
+- **Modified standard details.** Give a project adaptation its own drawing or detail identity. Cite the source detail and revision, preserve the original, and update installation and BOM callouts that use the adapted detail. Use the project's numbering process for an unassigned identifier.
+- **Physical labels.** Give the literal legend and installation location. Preserve specified line breaks. Unformatted legend text establishes the wording only. Specify line count or engraving layout only from an approved requirement. Show a lone label beside its item. For a set of labels, use a schedule when it helps fabrication or installation and key each label to its layout location and applicable BOM item.
 
 ## Compose the sheets
 
@@ -38,10 +51,10 @@ Reuse known inputs. Ask only for missing information that controls the next cons
 
 - Put a connection in the view or terminal row, a value at its feature or in its column, and a symbol definition in the legend. Use a note when the reader still needs a condition, action or exception. Place it at the affected item. If space or repetition warrants a keyed note, put its number at each applicable location and check the references both ways. Reserve general notes for information that applies throughout the stated sheet or set. Omit an empty notes block unless the template requires it.
 - Use a label for an observed state or view direction. For an instruction, name the object and give a direct verb and an observable result or sourced limit. Keep consequential exclusions, timing and preconditions explicit. For example, where the connector specification sets the sequence, “Fit W2P after both pin contacts lock” tells the assembler when to fit the wedge. Write in the project language and preserve actual terminal markings.
-- Follow project or user word limits. Otherwise allow **12 words per BOM remark** and **25 words per local, keyed or general note**. Aim for 12 in a simple callout. Count the complete instruction as printed, across sentences and line wraps. Each space-separated term containing a letter or digit counts once, including tags, values and units. Exclude the note number and component heading.
+- Follow project or user word limits. Otherwise allow **12 words per BOM remark** and **25 words per local, keyed or general note**. Aim for 12 in a simple callout. Before handoff, count each complete note as printed, including unnumbered view notes, across sentences and line wraps. Each space-separated term containing a letter or digit counts once, including tags, values and units. Exclude the note number and component heading.
 - If a note runs long, cut information already shown in the view or table. Cite the exact detail or specification clause for supporting instructions. Keep the action, timing, affected items and acceptance criteria together in plain language. Preserve mandated wording verbatim. Record a necessary exception to the house budget in the review. Flag conflicts with a specified limit.
 - At the affected item, say what to check and when. If a heading helps locate the note, name the part or circuit. Use a formal hold-point label only when the project calls for one. Put rationale, source comparisons, purchasing history, installation fit-up and commissioning instructions in the appropriate companion record. On a part drawing, keep notes that change how the part is made or inspected, such as whether dimensions apply after forming. Carry across any acceptance limit or use restriction the reader needs on the detached sheet. Remove reminders such as “wire as shown” or “verify all work”.
-- For an assembly BOM, identify the assembly and quantity basis. Give item or device reference, description, manufacturer and part number or controlled stock code, quantity and unit. Add supplier when requested. Distinguish fitted quantity, kit contents, setup/spares and order packs. Cross-check each item and separately supplied accessory against the view or parent assembly. Use remarks only for exceptions that affect selection, fit or supply.
+- For an assembly BOM, identify the assembly and quantity basis. Give item or device reference, description, manufacturer and part number or controlled stock code, quantity and unit. Add supplier when requested. Distinguish fitted quantity, kit contents, setup/spares and order packs. Cross-check each item and separately supplied accessory against the view or parent assembly. Enter a part number or stock code only when the source identifies it as an orderable code. Keep drawing tags in the reference column. Mark an unknown order code pending. Use remarks only for exceptions that affect selection, fit or supply.
 
 ## Mandatory release gates
 

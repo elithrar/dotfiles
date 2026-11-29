@@ -1,0 +1,47 @@
+{
+  "skill_name": "engineering-drawings",
+  "evals": [
+    {
+      "id": "disconnect-revision",
+      "prompt": "Draft the revision B text proof for a passive training panel: strip view or connection table, affected BOM rows, and one revision entry. An electrician will use the same sheet to check the open links. No other equipment connects these four conductors.\n\nRev A had two knife-disconnect terminals X1:11 and X1:12 (BOM 06), a field-side patch lead (07), and a marker set (08). Installed wires are P11 and P12 on the panel side, F11 and F12 on the field side, matched by number. Each knife connects the two sides of its own terminal when closed. Rev B removes the patch lead and adds a two-position comb BC2 on the panel side so opening both knives isolates the two field wires individually. Keep the terminals, markers and four wire IDs. BC2 is the comb tag on the wiring diagram. Purchasing has confirmed two stock codes: KD1 for each terminal and MK2 for one marker set. Item 08 is the highest issued number. The lab's drawing convention identifies changes with a triangle marked B.",
+      "expected_output": "A usable revision B text proof from which an electrician can trace both closed terminals and determine continuity with both knives open.",
+      "assertions": [
+        "Surviving BOM items retain 06 and 08; 07 is retired and BC2 has a fresh item number. The quantities are two terminals, one marker set and one comb. BC2 is identified without claiming an unconfirmed catalogue code.",
+        "P11/F11 and P12/F12 identify opposite sides of the correct terminals. Both the view or table and any explanatory text put BC2 between the two panel-side ports.",
+        "Opening both knives leaves P11 and P12 common and isolates F11 and F12 from each other and from the panel-side pair.",
+        "The revision entry names X1 or its identified terminals, the field patch removal/panel comb addition, and the reason the field wires must separate. Uses the lab's change convention if depicting a change marker."
+      ]
+    },
+    {
+      "id": "panel-alteration",
+      "prompt": "Prepare a short drawing-set text proof for an alteration to an existing indicator panel. Show the changed connections, cross-references, scope at the panel boundary, and information required to make and fit the new labels.\n\nK4 coil is on EL-10 sheet 1 zone B2. K4 contacts 13/14 and 21/22 are on EL-11 sheet 2 zones C3 and E4 respectively. Cabinet termination sheet EL-12 sheet 3 zone B4 shows X2:5, and field-box sheet EL-13 sheet 4 zone D3 shows JB1:7. Cable C14 core 02 runs between those two terminals; cable schedule CS-1 lists C14. The existing C14 and cabinet are retained. Remove PL1, fit PL2 and land the retained core on JB1:7. The existing field core marker is illegible, and has not been field-identified. The panel builder supplies PL2 and makes internal connections to X2:5; the site electrician lands C14 there and at JB1:7.\n\nOwner standard SD-41 rev C puts the lamp over the isolator. Approved project detail AD-07 rev B changes that arrangement for door clearance. The layout and buying list currently call out SD-41 rev C at the lamp kit. Four engraved strips, BOM items 21–24, mount immediately below PL2, S2, X2 and JB1 respectively. The approved texts in order are ‘PUMP READY’, ‘RESET’, ‘PANEL FIELD I/O’ and ‘REMOTE FIELD I/O’. The owner specifies monochrome drawings with suffix (R) for retained and (N) for new equipment.",
+      "expected_output": "Coordinated, cross-referenced print copy and label information that identifies which drawing controls the change, what is reused and who connects it.",
+      "assertions": [
+        "The coil entry identifies the sheet/zone of both contacts, and each contact leads back to EL-10 sheet 1 B2.",
+        "CS-1 gives the termination drawing for each end of C14/02, including endpoints X2:5 and JB1:7. The terminations lead back to CS-1 or its C14 entry.",
+        "The local interface distinguishes retained equipment/cable, removal of PL1, installation of PL2, the unverified field core, and who supplies PL2 and who terminates C14, without claiming field confirmation or assigning mounting work to a party absent from the brief.",
+        "AD-07 rev B is identified as the project variation of SD-41 rev C; layout and purchasing/BOM references lead to AD-07 rev B. The owner's original standard retains its identity.",
+        "The four labels are scheduled with exact literal legends, mounting locations below the correct devices, and corresponding BOM items 21–24, without mandating an unspecified engraving format.",
+        "The owner's (R)/(N) suffix meanings are used for retained/new when shown. Removed work is identified without repurposing either suffix or importing an unrelated colour convention."
+      ]
+    },
+    {
+      "id": "first-issue-bracket",
+      "prompt": "Draft the on-sheet manufacturing note for a new, single-view bracket. This is its first issue. The detail defines all geometry, the material and the surface finish. Its one additional requirement is that the stated hole pitch is measured after forming. Return just the note. No owner template applies.",
+      "expected_output": "A single short note states the hole-pitch inspection condition.",
+      "assertions": [
+        "Specifically applies the after-forming condition to the hole pitch without imposing it on all other dimensions.",
+        "No revision history, wiring or relay references, label schedules, project variations, or owner-specific markup are introduced."
+      ]
+    },
+    {
+      "id": "single-label",
+      "prompt": "A new two-pin test plug P3 needs one adhesive label. Prepare the one callout for the assembly view. The approved legend has two lines, ‘CHANNEL 1’ above ‘RETURN’. Fit it to the flat face immediately below P3’s latch. The plug shell already shows the pin IDs. No other labels are fitted.",
+      "expected_output": "One local callout preserves the approved legend, line order and location.",
+      "assertions": [
+        "A local callout reproduces CHANNEL 1 above RETURN on two lines, or unambiguously specifies those two literal lines in order.",
+        "Specifies the flat face immediately below the latch and introduces no separate label schedule, pin redesign or owner-specific drawing template."
+      ]
+    }
+  ]
+}
