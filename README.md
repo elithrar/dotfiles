@@ -42,24 +42,14 @@ stow --dir="${HOME}/repos/dotfiles" --target="${HOME}" .
 
 Run `bash install.sh --ssh-only` to update SSH without installing packages
 or touching Apple's `/etc/ssh/crypto.conf`. Both a normal install and
-SSH-only setup require hybrid key exchange by default, with ML-KEM first
-and no classical-only fallback. Setup fails if the client lacks hybrid
-support or the SSH config is symlinked. It manages one block at the end
-of `~/.ssh/config` so earlier explicit `KexAlgorithms` settings still
-take precedence.
-
-To inspect the effective policy for a host:
+SSH-only setup require `mlkem768x25519-sha256`. There is no fallback and
+the rule is placed before host settings. Hosts that do not offer it
+will not connect. Setup stops on an unsupported client or symlinked
+SSH config instead of reporting success without installing the policy.
 
 ```sh
 ssh -G github.com | grep '^kexalgorithms '
 ```
-
-A server without a shared hybrid algorithm will not connect by default.
-For a legacy server, prefer a host-specific exception above the managed
-block. To explicitly restore classical fallback for the default, run
-`SSH_KEX_POLICY=prefer bash install.sh --ssh-only`. Rerun without that
-environment variable to remove fallback. ML-KEM hybrids still contain a
-classical component; the point is not to rely on that component alone.
 
 The installer keeps existing keys. It creates an Ed25519 keypair only on
 a fresh interactive setup with no `~/.ssh/id_*` identity, or reconstructs a
