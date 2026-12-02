@@ -38,6 +38,35 @@ Use [GNU Stow](https://www.gnu.org/software/stow/manual/stow.html) to automatica
 stow --dir="${HOME}/repos/dotfiles" --target="${HOME}" .
 ```
 
+### SSH keys and key exchange
+
+Run `bash install.sh --ssh-only` to update SSH without installing packages
+or touching Apple's `/etc/ssh/crypto.conf`. Both a normal install and
+SSH-only setup require hybrid key exchange by default, with ML-KEM first
+and no classical-only fallback. Setup fails if the client lacks hybrid
+support or the SSH config is symlinked. It manages one block at the end
+of `~/.ssh/config` so earlier explicit `KexAlgorithms` settings still
+take precedence.
+
+To inspect the effective policy for a host:
+
+```sh
+ssh -G github.com | grep '^kexalgorithms '
+```
+
+A server without a shared hybrid algorithm will not connect by default.
+For a legacy server, prefer a host-specific exception above the managed
+block. To explicitly restore classical fallback for the default, run
+`SSH_KEX_POLICY=prefer bash install.sh --ssh-only`. Rerun without that
+environment variable to remove fallback. ML-KEM hybrids still contain a
+classical component; the point is not to rely on that component alone.
+
+The installer keeps existing keys. It creates an Ed25519 keypair only on
+a fresh interactive setup with no `~/.ssh/id_*` identity, or reconstructs a
+missing `.pub` file from the existing `id_ed25519` key. There is no need to
+upload a new key just to change key-exchange ordering. Ed25519 login and
+Git signing are separate from transport encryption.
+
 ## Codex custom pets
 
 Custom pets live in `.codex/pets/<id>/`, each with a `pet.json` manifest and

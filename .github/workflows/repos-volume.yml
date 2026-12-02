@@ -6,6 +6,8 @@ on:
     paths:
       - install.sh
       - tool-storage.sh
+      - setup-ssh.sh
+      - .github/tests/setup-ssh.sh
       - repos-volume.sh
       - .github/tests/repos-volume.sh
       - .github/workflows/repos-volume.yml
@@ -13,6 +15,8 @@ on:
     paths:
       - install.sh
       - tool-storage.sh
+      - setup-ssh.sh
+      - .github/tests/setup-ssh.sh
       - repos-volume.sh
       - .github/tests/repos-volume.sh
       - .github/workflows/repos-volume.yml
@@ -31,8 +35,9 @@ jobs:
           bash -n repos-volume.sh
           bash -n .github/tests/repos-volume.sh
           bash .github/tests/repos-volume.sh
+          bash .github/tests/setup-ssh.sh
   shellcheck:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: shellcheck -x install.sh repos-volume.sh .github/tests/repos-volume.sh
+      - run: shellcheck -x install.sh repos-volume.sh setup-ssh.sh .github/tests/{repos-volume,setup-ssh}.sh

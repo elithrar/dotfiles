@@ -44,6 +44,16 @@ print_info() {
     printf "%s %b\n" "${blue}ⓘ info:${reset}" "$1"
 }
 
+install_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+setup_ssh() {
+    bash "${install_dir}/setup-ssh.sh" "${SSH_EMAIL}"
+}
+
+if [[ "${1:-}" == --ssh-only ]]; then
+    setup_ssh
+    exit 0
+fi
+
 # ------
 # Setup
 # ------
@@ -116,37 +126,12 @@ if [[ "${OS}" == "Linux" ]] && [[ "${DISTRO}" == "Debian" ]]; then
     print_info "Updating system packages"
     sudo apt update
     sudo apt -y upgrade
-    sudo apt -y install build-essential curl file git
+    sudo apt -y install build-essential curl file git openssh-client
 else
     print_info "Skipping system package updates"
 fi
 
-# Generate an SSH key (if none) if we're in an interactive shell
-if [[ "${INTERACTIVE}" == true ]] && [[ ! -f "${HOME}/.ssh/id_ed25519" ]]; then
-    printf "🔑 Generating new SSH key\n"
-    # Ensure .ssh directory exists with correct permissions
-    mkdir -p "${HOME}/.ssh"
-    chmod 700 "${HOME}/.ssh"
-    ssh-keygen -t ed25519 -f "${HOME}/.ssh/id_ed25519" -C "${SSH_EMAIL}"
-    print_info "Key generated!"
-    if [[ "${OS}" == "Darwin" ]]; then
-        print_info "Adding key to Keychain"
-        ssh-add --apple-use-keychain "${HOME}/.ssh/id_ed25519"
-    fi
-fi
-
-# Set up allowed_signers file for SSH commit signing
-if [[ -f "${HOME}/.ssh/id_ed25519.pub" ]]; then
-    if [[ ! -f "${HOME}/.ssh/allowed_signers" ]] || ! grep -q "${SSH_EMAIL}" "${HOME}/.ssh/allowed_signers" 2>/dev/null; then
-        print_info "Adding SSH key to allowed_signers for git commit verification"
-        echo "${SSH_EMAIL} $(cat "${HOME}/.ssh/id_ed25519.pub")" >> "${HOME}/.ssh/allowed_signers"
-        print_success "SSH signing configured"
-    else
-        print_success "SSH key already in allowed_signers"
-    fi
-fi
-
-install_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+setup_ssh
 
 # Prepare macOS storage before any clone or write below ~/repos. Keep this
 # helper beside install.sh in a complete checkout (which may live outside repos).
