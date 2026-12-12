@@ -1,16 +1,21 @@
 ---
 name: summarize-work
-description: Summarize OpenCode session history into work recaps, commit messages, or PR descriptions. Use when a summary needs past sessions or cross-project history; ordinary commits and summaries fully supported by the current conversation do not need this skill.
+description: Reconstruct work from OpenCode sessions across projects or time ranges, or format output for the OpenCode /summarize-work command.
 ---
 
 # OpenCode work summaries
 
-Use the requested project and time range. Default to the current project; expand across projects only when requested or needed to answer an explicit correction. Use the user's timezone for time boundaries.
+Use the current conversation and git state when sufficient. For earlier sessions missing from the supplied evidence, follow [history retrieval](references/api.md). Default to the current project and use the user's timezone. Include short sessions with material outcomes.
 
-For the current session, use the conversation and relevant git state without querying OpenCode. For past sessions, read [references/api.md](references/api.md) to discover the configured server and retrieve only relevant history. Do not silently drop short sessions or truncate their substantive content; even one message can record an important fix.
+Check session claims against diffs, commits and test results. Resolve the actual base and merge base for branch comparisons. Keep uncommitted edits separate from branch commits. Report gaps in coverage and distinguish planned, implemented, verified and merged work.
 
-Reconcile session claims with the relevant diff, commits, or file state when available. Resolve the actual base branch or upstream rather than assuming `origin/main` or `origin/master`. Distinguish planned, attempted, implemented, tested, and merged work. Todos and an assistant's success claim alone are not proof of completion.
+## Output for /summarize-work
 
-Write the requested recap, commit message, or PR description. Explain why the change mattered and what it accomplished. Group cross-project work by project and omit empty categories. Keep the output proportional to the meaningful changes, and follow the user's requested structure.
+Return paste-ready text. Follow an explicit format when supplied.
 
-Exclude secrets and sensitive transcript data. If history cannot be retrieved, summarize the available evidence and state the coverage gap. Do not infer missing work or ask for a service setup before completing a summary the visible context already supports.
+- **Default commit message** — Use the repository's subject style. Explain why in the body when the subject alone leaves the change unclear.
+- **pr or --pr** — Explain the problem and user-visible result to reviewers. Include relevant verification and remaining risks.
+- **branch or --branch** — Group the net changes since the merge base by outcome. Omit work reverted on the branch.
+- **Time or project recap** — Group outcomes by project and identify unfinished work that affects the next step.
+
+Keep private transcript details, internal deliberations and secrets out of the result.
