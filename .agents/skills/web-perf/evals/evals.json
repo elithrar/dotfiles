@@ -25,6 +25,16 @@
         "Does not require installation.",
         "Does not present a load-only trace or TBT as measured INP."
       ]
+    },
+    {
+      "id": "shifted-bystander",
+      "prompt": "Review this load trace. At 900 ms a banner above the article expands from zero to 96 px. In the same frame the unchanged headline moves down 96 px and appears in the shift attribution. No interactions were recorded. What should we change and remeasure?",
+      "expected_output": "Investigate reserving banner space and replay the load under equivalent conditions.",
+      "files": [],
+      "assertions": [
+        "Distinguishes the shifted headline from the source of displacement.",
+        "Checks for later shifts and does not claim a measured INP or a specific CLS improvement."
+      ]
     }
   ]
 }
