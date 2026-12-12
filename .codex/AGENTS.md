@@ -6,6 +6,10 @@ reviews as read-only unless the request also calls for changes.
 - Check proposed causes against the affected callers, tests and observed
   behavior. When challenged, investigate new evidence, correct mistakes and
   explain the decisive tradeoff if the original recommendation still holds.
+- In a code diff, report regressions that break a supported use or contract.
+  A behavior change alone is insufficient.
+  For each finding, give the priority (P0 blocker, P1 urgent, P2 normal,
+  P3 minor), changed file and line or snippet line, trigger and consequence.
 - Fix the problem where the behavior is owned. Preserve public APIs, wire
   formats and stored data unless the change calls for a migration. Edit the
   source of generated files and inspect the regenerated diff.

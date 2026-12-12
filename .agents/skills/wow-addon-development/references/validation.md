@@ -17,7 +17,7 @@ When a live report contradicts passing tests, preserve it as unresolved evidence
 | Change | Useful checks |
 | --- | --- |
 | Packaging/startup | Clean dependencies; listed Lua/XML files and assets; first run; existing saved data; extracted release artifact. |
-| Embedded event dispatcher | Start a real consumer when its app frame already owns the event. Deliver once to each subscriber. Refuse a required registration partway through startup and verify cleanup. Check that registrations owned elsewhere still work. |
+| Embedded event dispatcher | Exercise the packaged consumer when its frame already owns an event. Verify one delivery per live subscriber. Inject refusal both during framework setup and later in the consumer’s required subscriptions. After each failure, dispatch the load event and check for partial activation, leaked handlers and lost registrations owned elsewhere. |
 | Launcher/menu | Click and drag-release; lock; hide/recover; reload; menu owner hidden. |
 | Settings | Navigation and reopening; restore the parent game UI; deliver an old picker callback after same-name profile replacement; confirm a clickable tab accepts mouse input as well as having a handler. |
 | Layout/visuals | Current reference pixels; actual fonts; balanced padding; native dropdown anchors; layering/hit targets; minimum and capped sizes; long text and scroll navigation; fractional scale; changed resolution; safe-area and off-screen restore. |

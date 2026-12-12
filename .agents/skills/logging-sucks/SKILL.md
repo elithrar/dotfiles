@@ -23,12 +23,14 @@ Propagate correlation through HTTP, queues, and asynchronous jobs using the runt
 
 Allowlist useful context and redact before emission. Do not serialize full request objects, credentials, cookies, raw bodies, private URLs, or personal data merely because they are available. Include permitted identifiers according to the product's data policy and retention needs. Bound event sizes and avoid logs in tight loops.
 
-Choose retention and sampling from the actual traffic, budget, and incident needs. Favor retaining errors and diagnostically useful slow requests, but do not mandate 100% retention, VIP tracking, or a fixed success-sampling rate. Account for crashes or cancellations that can prevent completion events from being emitted.
+Judge sampling by incident coverage and cost. Compare retained examples of failures and slow requests with the volume and cost of ingesting and storing events. Name missing inputs before recommending a rate. Account for crashes or cancellations that can prevent completion events from being emitted.
 
 For a concrete event schema or sampling design, read [references/event-design.md](references/event-design.md).
 
 ## Review and validation
 
-For an audit, report evidence-backed findings without editing. For changes to event content or emission, capture serialized output in a test sink. For shared request context, interleave two requests with different IDs and fail one. Check that each completion carries its own outcome and ID, the failure path emits no duplicate completion, and a synthetic sensitive value is absent even inside nested errors.
+For a read-only audit, trace values from the call site to the sink. Flag string interpolation when it hides queryable fields or puts private data beyond the reach of field-based redaction.
+
+For changes to event content or emission, capture serialized output in a test sink. For shared request context, interleave two requests with different IDs and fail one. Check that each completion carries its own outcome and ID, the failure path emits no duplicate completion, and a synthetic sensitive value is absent even inside nested errors.
 
 Report the incident query enabled by the change and any remaining visibility gap. Do not replace the logging stack or rewrite unrelated call sites solely to enforce this skill's preferred pattern.

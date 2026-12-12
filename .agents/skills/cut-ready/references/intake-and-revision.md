@@ -16,7 +16,7 @@ Reuse known answers. Resolve a geometry-changing unknown before committing that 
 
 Distinguish measured, specified, source-exact, derived, reconstructed, stylistic, and assumed values. Keep consequential calculations reproducible and sources traceable. Do not promote an assumption to a measured fact because a model reproduces it. Track units, reference frames, uncertainty, and the exact surface controlling fit.
 
-For reconstruction, establish defensible scale anchors and perspective limits. Compare silhouette, relative axes/offsets, adjacency/intersections, opening planes, and negative space in comparable views before finalizing. Identify hidden inferred surfaces. Preserve canonical source geometry rather than stretching it to match perspective or lighting. A watertight solid can still represent the wrong object.
+For reconstruction, establish scale anchors and perspective limits. Holes on parallel faces can still have offset or tilted bores. Trace their centerlines through the depth and compare them to the mating features. Identify hidden inferred surfaces. Preserve canonical geometry when correcting perspective or lighting.
 
 For fastening, establish the method and mating hardware: printed or machined thread, insert, captive nut, self-tapping, or clearance as applicable. Separate nominal thread size/pitch/standard and hand/class from bore size, usable engagement, drill depth, and runout. Check surrounding wall/floor, attachment to the base, installation/tool access, and screw bottom-out. Resolve unknown mating geometry before claiming fit.
 

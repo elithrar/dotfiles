@@ -4,7 +4,9 @@
 
 Identify the target client, build, source revision or native observation, and the fields it actually establishes. Match records by stable IDs and preserve distinct variants with the same name. For quest rewards, keep guaranteed items, choice groups and quantities separate. An empty group in a partial export leaves that group unknown. A recorded quest can outlive its current availability.
 
-Follow the repository's data pipeline from source records through generation to the shipped lookup. Merge observations at field level, preserving unrelated records and existing evidence. If sources disagree, check their builds, scope and meaning before replacing a value. Check that reapplying the same observation leaves quantities and choice groups unchanged. Compare generated records with the prior catalog, then query the changed ID and an unchanged record, preferably a same-name variant when available, through the shipped lookup. When checking repeatability, compare two builds from identical inputs and account for volatile metadata.
+Follow the repository's source and generation rules. Verify receipts against the bytes they identify. When adoption requires a missing source, keep a tested candidate separate and state what prevents adoption. Merge at field level. Diff the generated catalog against the previous one for lost records or fields. Check that reapplying an observation leaves quantities and choices unchanged. For repeatability, compare builds from identical inputs and account for volatile metadata.
+
+For player lookup, exercise the actual command or UI from the built add-on with only the evidence the player has. A record can exist in the catalog yet disappear behind eligibility, zone or reward filters. When historical lookup is requested, provide a way to inspect the record without marking it currently available. Check a changed ID and a same-name variant where available.
 
 ## Reconciling delayed reads
 
