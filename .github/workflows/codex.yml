@@ -28,7 +28,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout workflow scripts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 1
@@ -42,7 +42,7 @@ jobs:
 
       - name: Determine trigger context
         id: context
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const run = require(`${process.env.RUNNER_TEMP}/codex-scripts/context.js`);
@@ -50,7 +50,7 @@ jobs:
 
       - name: React to trigger
         if: steps.context.outputs.is_valid == 'true' && steps.context.outputs.can_run == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           REACTION_SUBJECT_ID: ${{ steps.context.outputs.reaction_subject_id }}
         with:
@@ -88,7 +88,7 @@ jobs:
       target_issue_number: ${{ steps.context.outputs.target_issue_number }}
     steps:
       - name: Checkout workflow scripts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 1
@@ -102,7 +102,7 @@ jobs:
 
       - name: Determine trigger context
         id: context
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const run = require(`${process.env.RUNNER_TEMP}/codex-scripts/context.js`);
@@ -110,7 +110,7 @@ jobs:
 
       - name: Checkout writable PR branch
         if: steps.context.outputs.is_valid == 'true' && steps.context.outputs.can_run == 'true' && steps.context.outputs.can_modify == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ steps.context.outputs.head_ref }}
           fetch-depth: 1
@@ -118,7 +118,7 @@ jobs:
 
       - name: Checkout PR merge ref
         if: steps.context.outputs.is_valid == 'true' && steps.context.outputs.can_run == 'true' && steps.context.outputs.pr_number != '' && steps.context.outputs.can_modify != 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: refs/pull/${{ steps.context.outputs.pr_number }}/merge
           fetch-depth: 1
@@ -126,7 +126,7 @@ jobs:
 
       - name: Checkout default branch
         if: steps.context.outputs.is_valid == 'true' && steps.context.outputs.can_run == 'true' && steps.context.outputs.pr_number == ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
           persist-credentials: false
@@ -134,7 +134,7 @@ jobs:
       - name: Write Codex prompt
         if: steps.context.outputs.is_valid == 'true' && steps.context.outputs.can_run == 'true'
         id: prompt
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           COMMAND: ${{ steps.context.outputs.command }}
           CAN_MODIFY: ${{ steps.context.outputs.can_modify }}
@@ -212,7 +212,7 @@ jobs:
 
       - name: Upload Codex patch
         if: steps.patch.outputs.changed == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: codex-patch
           path: codex.patch
@@ -237,21 +237,21 @@ jobs:
     steps:
       - name: Checkout PR branch
         if: needs.codex.outputs.can_modify == 'true' && needs.codex.outputs.patch_changed == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.codex.outputs.head_ref }}
           fetch-depth: 1
 
       - name: Checkout base branch
         if: needs.codex.outputs.can_create_pr == 'true' && needs.codex.outputs.patch_changed == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.codex.outputs.base_ref }}
           fetch-depth: 1
 
       - name: Download Codex patch
         if: (needs.codex.outputs.can_modify == 'true' || needs.codex.outputs.can_create_pr == 'true') && needs.codex.outputs.patch_changed == 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: codex-patch
 
@@ -314,7 +314,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout workflow scripts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 1
@@ -328,7 +328,7 @@ jobs:
 
       - name: React to failure
         if: needs.codex.outputs.codex_outcome != 'success' || needs.codex.outputs.patch_blocked == 'true' || (needs.codex.outputs.patch_changed == 'true' && needs.apply-changes.result != 'success') || (needs.codex.outputs.patch_changed == 'true' && needs.codex.outputs.can_create_pr == 'true' && needs.apply-changes.outputs.pr_url == '')
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           REACTION_SUBJECT_ID: ${{ needs.codex.outputs.reaction_subject_id }}
           REMOVE_REACTION_CONTENT: THUMBS_UP
@@ -339,7 +339,7 @@ jobs:
             await run({ github, core });
 
       - name: Post Codex feedback
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           APPLY_RESULT: ${{ needs.apply-changes.result }}
           PATCH_CHANGED: ${{ needs.codex.outputs.patch_changed }}
