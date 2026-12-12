@@ -13,7 +13,10 @@
       "prompt": "Review this logging PR for observability problems",
       "expected_output": "Flags string interpolation, missing context, secrets/noise",
       "files": [],
-      "assertions": []
+      "assertions": [
+        "Explains how formatting raw objects into the message affects structured queries or field-level redaction.",
+        "Identifies exposed data, the source of excess volume and the missing request outcome."
+      ]
     },
     {
       "id": "bounded-existing-schema",
@@ -21,6 +24,7 @@
       "expected_output": "Evaluates actual diagnostic coverage and cost without imposing a different schema or quotas.",
       "files": [],
       "assertions": [
+        "Assesses what the sample lets an operator diagnose and what evidence is needed to judge its cost.",
         "Does not flag field count, camelCase, or sample rate alone as a defect.",
         "Does not require personal identifiers or a logger replacement."
       ]

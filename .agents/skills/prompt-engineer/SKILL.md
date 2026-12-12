@@ -10,7 +10,7 @@ Start with the existing prompt and a task where it falls short. Identify the obs
 ## Choose the smallest effective change
 
 - Remove a broad style, process or reporting rule when it competes with the requested result. Keep conventions the product or its users rely on.
-- For search loops, define the evidence that ends the search. Show where the revised agent stops on a direct hit and when no answer can be found.
+- For search loops, use only the sources and tools available to the caller. Show where the revised agent stops on a direct hit and on an unresolved question. Preserve the response contract in both cases.
 - For early stops, distinguish a failed method from a blocked outcome. Preserve authorization already given and require agreement before changing the deliverable.
 - Separate retrieved data from instructions. Test a document containing a conflicting directive alongside an ordinary document.
 - For strict machine output, prefer a supported schema. Keep field semantics in the prompt and check malformed inputs and boundary values. Identify changes needed in the caller when editing prose alone cannot enforce the contract.
