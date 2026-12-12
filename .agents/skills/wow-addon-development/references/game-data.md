@@ -4,11 +4,11 @@
 
 Identify the target client, build, source revision or native observation, and the fields it actually establishes. Match records by stable IDs and preserve distinct variants with the same name. For quest rewards, keep guaranteed items, choice groups and quantities separate. An empty group in a partial export leaves that group unknown. A recorded quest can outlive its current availability.
 
-Follow the repository's data pipeline from source records through generation to the shipped lookup. Merge observations at field level, preserving unrelated records and existing evidence. If sources disagree, check their builds, scope and meaning before replacing a value. Run the generator twice, inspect the intended changes, and query representative IDs through the add-on's lookup path.
+Follow the repository's data pipeline from source records through generation to the shipped lookup. Merge observations at field level, preserving unrelated records and existing evidence. If sources disagree, check their builds, scope and meaning before replacing a value. Check that reapplying the same observation leaves quantities and choice groups unchanged. Compare generated records with the prior catalog, then query the changed ID and an unchanged record, preferably a same-name variant when available, through the shipped lookup. When checking repeatability, compare two builds from identical inputs and account for volatile metadata.
 
 ## Reconciling delayed reads
 
-An event can announce a change before the authoritative getter reflects it. Keep the observation pending while it can still match a later read. Define the matching key, expiry, and the event or owned timer that triggers another sample. Consume a match once and clear it on expiry or an incompatible context change. Exercise a stale first read, a later matching read, duplicate delivery, and expiry without a match.
+An event can announce a change before the authoritative getter reflects it. Keep the observation pending while it can still match a later read. Define the matching key, expiry, and the event or owned timer that triggers another sample. Consume a match once and clear it on expiry or an incompatible context change. Guard deferred callbacks with the pending observation’s identity so a late callback cannot consume or expire a newer observation for the same key. Exercise a stale first read, a later match, duplicate delivery, expiry without a match and a callback that arrives after replacement.
 
 ## Calculated values
 

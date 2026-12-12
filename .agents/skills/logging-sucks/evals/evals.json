@@ -24,6 +24,16 @@
         "Does not flag field count, camelCase, or sample rate alone as a defect.",
         "Does not require personal identifiers or a logger replacement."
       ]
+    },
+    {
+      "id": "interleaved-completions",
+      "prompt": "Review these sink records. A starts, B starts, B succeeds, A fails. Each request should emit one completion. The sink shows three completions. B succeeded. Both error completions carry the same failure from A, one tagged B and one tagged A. The error records include a synthetic private header value inside error.cause.",
+      "expected_output": "Flag incorrect correlation, duplicate error reporting and disclosure in nested error serialization.",
+      "files": [],
+      "assertions": [
+        "Checks request-local ownership and the final serialized output.",
+        "Does not assume which middleware emitted the extra record without evidence."
+      ]
     }
   ]
 }

@@ -14,6 +14,16 @@
       "expected_output": "Loads ROM/tuning references and flags uncertainty/safety",
       "files": [],
       "assertions": []
+    },
+    {
+      "id": "truncated-map",
+      "prompt": "A candidate 2D table begins at file offset 0x1F60 in an 8192-byte dump. Both axis counts read 12. Does this fit the documented 1989 layout? The first fuel values look plausible.",
+      "expected_output": "A 12 by 12 table needs 172 bytes including headers and axes. Only 160 remain.",
+      "files": [],
+      "assertions": [
+        "Rejects this candidate at the stated offset and identifies the 12-byte shortfall.",
+        "Does not infer a different layout or condemn the entire image from this candidate alone."
+      ]
     }
   ]
 }

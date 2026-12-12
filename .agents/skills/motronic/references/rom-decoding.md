@@ -128,6 +128,12 @@ For the known 1989 8 KB image:
 
 Distinguish the validated limiter scalar at `7000 rpm` from the highest WOT map axis point at `6840 rpm`.
 
+## Comparing two dumps
+
+Match each dump to its own layout before comparing map cells. At each candidate offset, check that counts are nonzero, headers and payloads fit in the image and decoded axes agree with the proposed map. For this format, a 1D structure occupies `2 + 2n` bytes and a 2D structure occupies `4 + nx + ny + nx*ny` bytes. Reject a truncated structure even if its first values look plausible.
+
+Compare cells by axis coordinates and map family. If breakpoints differ, report the axis change before interpreting any cell delta. Keep changes outside identified maps separate. A byte difference alone cannot establish which calibration the engine uses.
+
 ## Verification Checklist
 
 - Verify the image size and hash against the intended ROM family. The documented reference image is `8192` bytes; 28-pin packaging alone does not establish binary size or map layout.

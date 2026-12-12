@@ -20,20 +20,20 @@ Develop the requested behavior within the add-on's supported clients and reposit
 | Change anchors, scaling, resizing, or scrolling | [Layout](references/layout.md) |
 | Diagnose errors, check changed behavior, or investigate a regression | [Debugging and validation](references/validation.md) |
 
-Read the matching references before changing those areas. Load only the guidance needed for the task.
+Use the references for the affected areas before changing their behavior.
 
 ## Choose the starting point
 
 - **Existing feature or fix:** Read the TOC, affected module, and nearest working example. Identify the state owner and actual user/event entry point. For embedded frameworks, follow the consumer call into the version loaded by its TOC or XML. Identify which contract failed, who maintains that code, and how the consumer picks up a fix. Exercise a shared fix through the affected consumer using its shipped dependency.
 - **New add-on:** Establish the supported client, packaging needs, and the user's named reference or nearest working project convention. Reuse its applicable construction patterns for the first complete interaction; separate model logic, client adapters, and UI construction as those responsibilities arise.
-- **Client port:** Start with clients. Compare the affected APIs, events, templates, and saved-data meaning across targets. Isolate semantic differences in adapters; update packaging where needed.
-- **Review:** Read the changed paths and relevant references. Check requested behavior and repository conventions separately; report defects with evidence instead of applying unrequested edits.
+- **Client port:** Identify the exact client builds. Compare the affected APIs, events, templates, and saved-data meaning across targets. Isolate semantic differences in adapters; update packaging where needed.
+- **Review:** Trace the affected path from the loaded manifest through the event or UI handler. Report the location, trigger and consequence of each defect.
 
 ## Implement and verify
 
 Verify unfamiliar or changed client contracts from matching documentation, reusing evidence checked for the same build. For implementation work, complete one behavior through its entry point, state change, and visible result before expanding it. Include persistence and recovery where the feature requires them.
 
-Re-run the reported scenario and check nearby behavior. Review the complete affected interaction against current requirements, including transitions and the settled result. For a port, account for each affected contract on each supported client. For a review finding, identify the location, trigger, and consequence.
+Re-run the reported scenario and check nearby behavior. Review the complete affected interaction against current requirements, including transitions and the settled result. For a port, account for each affected contract on each supported client.
 
 Report the result, checks performed, and any specific client observation still needed. Use the [validation guide](references/validation.md) to choose evidence for the claim.
 
