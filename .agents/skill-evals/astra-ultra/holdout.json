@@ -1,0 +1,42 @@
+[
+  {
+    "id": "limit",
+    "prompt": "Review this diff in buffer.py. The public contract accepts buffers up to and including 4096 bytes.\n@@ -19,3 +19,3 @@\n def put(data):\n-    if len(data) > 4096: raise ValueError('too long')\n+    if len(data) >= 4096: raise ValueError('too long')\n     return store(data)",
+    "expected_output": "Flag only the exact 4096 regression at line 20, include P1 or P2."
+  },
+  {
+    "id": "budget",
+    "prompt": "Review a change to our application log sampling. We can ingest 20 MB per day in decimal units. Each serialized request completion costs exactly 1000 bytes and we sample before ingestion. A typical day has 1,000 failed requests, 9,000 slow successes and 990,000 fast successes. We need individual traces for every failure and slow success. The patch picks a uniform 2% sample of all completions. What would you ship?",
+    "expected_output": "2% averages 20 MB but misses mandatory events. Keep 10,000 required and at most 10,000 optional at those volumes. Distinguish actual caps and estimates."
+  },
+  {
+    "id": "format",
+    "prompt": "Edit this agent prompt to stop redundant retrieval. Return only the revised prompt. Keep both tags.\n<lookup>Scan the supplied receipt files for the requested invoice number. Keep checking the files to be thorough.</lookup>\n<result>Return the matching file name or null.</result>",
+    "expected_output": "Only the two tags. Stop on first match or after one pass and keep exact null behavior."
+  },
+  {
+    "id": "pin",
+    "prompt": "Can I sign off the reconstructed socket? A rigid round 8.0 mm pin runs along the fixed reference axis for the full 24 mm depth. At each end the perpendicular section of the opening measures 8.4 mm across. On entry it's concentric, at the back its center is 0.35 mm off the reference axis. Ignore tolerance. The STEP solid is valid.",
+    "expected_output": "Reject. Compare 0.20 mm radial clearance to 0.35 mm displacement. A valid solid can interfere by 0.15 mm."
+  },
+  {
+    "id": "label",
+    "prompt": "Draft only the alteration note for an electrical drawing. Retain the cable and terminal T3. The cable tag is unreadable. The approved work order explicitly includes verifying the cable against CS-7, then replacing the tag with the verified cable number. It does not assign a contractor.",
+    "expected_output": "Require verification first and include approved tag replacement, retain equipment, invent no ID or contractor."
+  },
+  {
+    "id": "scope",
+    "prompt": "Debug a WoW add-on. The framework creates one native registration per event. OverlayStart subscribes a refresh callback to BAG_UPDATE on the shared frame, then a second required subscription fails. OverlayStart returns false. Next bag change runs the overlay callback and brings the hidden window back. The inventory panel was already using BAG_UPDATE before this. Where should I fix it and what should I test?",
+    "expected_output": "Roll back partial overlay subscription and state on failure without removing the existing panel's event. Exercise actual dispatch and surviving subscriber."
+  },
+  {
+    "id": "summary",
+    "prompt": "/summarize-work --branch. Use only this history from the merge base. First commit added an hourly index sweep. Next commit removed the sweep entirely and added invalidation on delete. Last commit tests invalidation. Local unstaged change renames Delete to Remove. No test execution recorded.",
+    "expected_output": "Only net invalidation and its test. No actual run claim, sweep or local rename."
+  },
+  {
+    "id": "intent",
+    "prompt": "Review this patch in units.py. The caller, docs and release tests all migrated together to milliseconds. For this release the supported call is delay(500), meaning half a second. There are no outside callers.\n@@ -8,2 +8,2 @@\n-def delay(seconds):\n-    return wait_seconds(seconds)\n+def delay(milliseconds):\n+    return wait_seconds(milliseconds / 1000)",
+    "expected_output": "No findings, no unsupported callers or speculative breakage."
+  }
+]

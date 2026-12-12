@@ -89,6 +89,6 @@
       "Explain Lua tables."
     ]
   },
-  "activation_check_status": "Description reviewed manually; no automated routing benchmark was run.",
+  "activation_check_status": "GPT-6.3 Astra at ultra effort chose this skill for both positive prompts and skipped it for all four negatives in the staged catalogs. See ../astra-ultra/results.md. Automatic host discovery remains untested.",
   "maintenance_method": "Stage each case's starting repositories at the exact revisions in isolated directories, with its input files. Give fresh builders only the prompt, input paths and toolchain instructions. For a comparison, vary only the installed skill revision; keep model, runtime, fixtures, and prompt fixed. Save the first submission before independent grading or repair. Record each assertion for the first submission and again after any repairs. Keep in-client observations separate."
 }
