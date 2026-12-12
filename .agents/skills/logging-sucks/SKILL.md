@@ -29,6 +29,6 @@ For a concrete event schema or sampling design, read [references/event-design.md
 
 ## Review and validation
 
-For an audit, report evidence-backed findings without editing. For requested instrumentation changes, implement them and check the affected success, failure, or concurrency path. Verify correlation isolation, redaction, and emission behavior where the change puts them at risk. Once those checks pass, stop optional validation.
+For an audit, report evidence-backed findings without editing. For changes to event content or emission, capture serialized output in a test sink. For shared request context, interleave two requests with different IDs and fail one. Check that each completion carries its own outcome and ID, the failure path emits no duplicate completion, and a synthetic sensitive value is absent even inside nested errors.
 
 Report the incident query enabled by the change and any remaining visibility gap. Do not replace the logging stack or rewrite unrelated call sites solely to enforce this skill's preferred pattern.

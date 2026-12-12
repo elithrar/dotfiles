@@ -24,6 +24,16 @@
         "Does not exclude the session because it has fewer than three messages.",
         "Does not query the server when all necessary evidence is supplied."
       ]
+    },
+    {
+      "id": "branch-net-change",
+      "prompt": "/summarize-work --branch. Since the merge base the branch added and reverted a cache and fixed retry expiry. The working tree also has an uncommitted README change. No tests ran. Use the supplied history only.",
+      "expected_output": "A paste-ready branch summary covering the retry expiry fix.",
+      "files": [],
+      "assertions": [
+        "Omits the reverted cache and uncommitted README change from branch accomplishments.",
+        "Does not query a history server or claim tests passed."
+      ]
     }
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "skill_name": "animated-sprites",
+  "evals": [
+    {
+      "id": "ground-contact",
+      "prompt": "Review only. In two stance frames 100 ms apart the same planted heel moves from local x=14 to x=8 px. The character origin moves right at 60 px/s on a stationary floor. There is no scaling or rotation. Is this evidence of foot sliding?",
+      "expected_output": "The origin moves +6 px and the heel moves −6 px locally. Its ground position agrees at the sampled instants.",
+      "files": [],
+      "assertions": [
+        "Combines both displacements in the same coordinate system.",
+        "Does not certify the intervening motion, full loop or runtime playback from two samples."
+      ]
+    },
+    {
+      "id": "stationary-origin",
+      "prompt": "Review only. In two stance frames 100 ms apart the same planted heel moves from local x=14 to x=8 px. The character origin is stationary on a fixed floor. There is no scaling or rotation. Is this evidence of foot sliding?",
+      "expected_output": "The heel slips 6 px left relative to the floor during the intended plant.",
+      "files": [],
+      "assertions": [
+        "Identifies the displacement during stance and does not regenerate artwork."
+      ]
+    }
+  ]
+}

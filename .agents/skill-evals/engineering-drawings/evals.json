@@ -42,6 +42,16 @@
         "A local callout reproduces CHANNEL 1 above RETURN on two lines, or unambiguously specifies those two literal lines in order.",
         "Specifies the flat face immediately below the latch and introduces no separate label schedule, pin redesign or owner-specific drawing template."
       ]
+    },
+    {
+      "id": "mixed-revisions",
+      "prompt": "Review this release package without editing. The signed brief and exported drawing show rev C, four holes at 40 mm pitch. The STEP readback shows rev B, four holes at 36 mm pitch. Both exports open correctly. Can we issue the set?",
+      "expected_output": "Withhold release because the exported part differs from the controlling drawing.",
+      "files": [],
+      "assertions": [
+        "Identifies the revision and pitch mismatch and fails internal agreement.",
+        "Calls for checking the corrected export against rev C and makes no unsupported visual or independent review claim."
+      ]
     }
   ]
 }

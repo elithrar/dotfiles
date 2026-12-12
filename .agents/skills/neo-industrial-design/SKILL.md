@@ -18,7 +18,7 @@ Infer these choices from the supplied brief and existing interface; make routine
 3. **Grid:** columns, outer gutter, and recurring alignment axes. Deliberate violations should remain accountable to those axes.
 4. **Signal:** one accent color with a consistent visual role such as action, selection, position, or emphasis.
 
-Read [references/visual-system.md](references/visual-system.md) before designing or restyling the interface. Use it as a system of relationships, not as a checklist of effects.
+Use the [visual system](references/visual-system.md) for typography, grid, imagery and accent choices.
 
 ## Build from macro to micro
 
@@ -42,6 +42,4 @@ Preserve semantic HTML, source-order clarity, keyboard access, visible focus, al
 
 For implemented changes, use [references/review.md](references/review.md) to inspect the affected page at wide desktop and narrow phone widths. Fix failures in hierarchy, alignment, legibility, responsiveness, or interaction within the requested implementation. For review-only requests, report findings without changing or publishing the interface. Do not add motifs to compensate for a weak composition.
 
-## Output
-
-Deliver a usable, responsive web interface with one legible visual thesis and a consistent design system. In the handoff, state the chosen mode and the most important visual correction made during rendered review.
+For animated layouts, inspect the transition at phone and desktop widths. Keep the working surface stable as panels slide or expand, and check that keyboard focus stays visible and returns to the trigger when a dialog closes. Check the reduced-motion path.

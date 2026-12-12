@@ -12,7 +12,7 @@ Identify the actual engine, harness, DME, and chip family from available evidenc
 | Task | Read when needed |
 |---|---|
 | Fault isolation, no-start, hot-start, sensors, injector/spark, wiring | [Diagnostics](references/diagnostics.md) |
-| ROM identity, offsets, conversions, XDF alignment | [ROM decoding](references/rom-decoding.md) |
+| ROM identity, dump comparisons, offsets, conversions, XDF alignment | [ROM decoding](references/rom-decoding.md) |
 | AFR, timing, engine-build or calibration changes | [Tuning](references/tuning.md) |
 | Pelican forum research or field-repair context | [Pelican research](references/pelican-research.md) |
 | Conflicting evidence, source selection, or a detailed decode report | [Sources and reporting](references/sources-and-reporting.md) |
@@ -27,7 +27,7 @@ Use measurements to isolate the fault instead of prescribing parts replacement o
 
 For ROM work, preserve the original binary and record its hash. Treat bundled offsets and formulas as specific to their documented image until alignment is proven. Do not claim a tune is safe from map math or engine specifications alone; relate risk to actual AFR, timing, fuel, temperature, and controlled-load evidence.
 
-For physical EPROM reads/writes, use an available programmer-specific workflow or verified programmer documentation. Do not assume a `minipro` skill is installed. Decoding a binary does not authorize programming a chip.
+For physical EPROM reads/writes, use an available programmer-specific workflow or verified programmer documentation. Decoding a binary does not authorize programming a chip.
 
 ## Response
 

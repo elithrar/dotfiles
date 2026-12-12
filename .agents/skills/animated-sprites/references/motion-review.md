@@ -47,6 +47,8 @@ Follow the same anatomical extremity through these joins, not only each pose's l
 
 Compare displacement of the same anatomical landmarks against the per-frame durations, including half-cycle joins and the final wrap. Track supporting feet and recovery paths as well as pose silhouettes: individually plausible poses can hide an abrupt change in distance traveled per unit time. Judge changes relative to character/display scale, action phase and intended acceleration; do not impose universal pixel thresholds or assume uniform speed. Use these measurements to target actual-timing playback review, not to replace it.
 
+Check foot contact in the ground’s coordinate system. During stance on a stationary floor, the contact point should stay planted until lift-off or roll onto the toe. For an in-place walk, combine foot travel with the intended character speed before diagnosing slip. If travel speed is unknown, report the observed displacement and timing without claiming runtime slip.
+
 Do not invent renderer interpolation to make hard state switches appear smooth. If the transition graph, entry phase or runtime blending is unknown, test the plausible transitions supported by the task and state the uncertainty. Do not assert exhaustive runtime transition coverage.
 
 ## Perceptual acceptance questions
