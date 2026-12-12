@@ -29,6 +29,8 @@ For a concrete event schema or sampling design, read [references/event-design.md
 
 ## Review and validation
 
-For an audit, report evidence-backed findings without editing. For changes to event content or emission, capture serialized output in a test sink. For shared request context, interleave two requests with different IDs and fail one. Check that each completion carries its own outcome and ID, the failure path emits no duplicate completion, and a synthetic sensitive value is absent even inside nested errors.
+For a read-only audit, trace values from the call site to the sink. Flag string interpolation when it hides queryable fields or puts private data beyond the reach of field-based redaction.
+
+For changes to event content or emission, capture serialized output in a test sink. For shared request context, interleave two requests with different IDs and fail one. Check that each completion carries its own outcome and ID, the failure path emits no duplicate completion, and a synthetic sensitive value is absent even inside nested errors.
 
 Report the incident query enabled by the change and any remaining visibility gap. Do not replace the logging stack or rewrite unrelated call sites solely to enforce this skill's preferred pattern.
