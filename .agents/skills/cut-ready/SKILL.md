@@ -19,18 +19,19 @@ Load only the references needed for the next decision:
 - Print meshes, configured slicer projects, or inspected slices: [additive preflight](references/additive-preflight.md).
 - Producer requirements, finishing, upload previews, or physical proofs: [vendor handoff](references/vendor-handoff.md).
 
-## Required outcomes
+## Verify the requested stage
 
-1. **Define the part and production stage.** Establish process, material/stock, units, critical geometry, interfaces, tolerances, finish, and target producer as relevant. Distinguish CAD bodies from separate physical parts and intended joins. Reuse accepted inputs; ask only when an unknown controls the next geometry, fit, output, or safety decision. Continue independent work with clearly bounded assumptions.
-2. **Preserve design authority.** Identify the accepted base and controlling specification. Derive variants and exports from them; freeze everything outside the requested revision. Declare process-specific transformations rather than silently rebuilding or changing the part. Keep measured, specified, calculated, reconstructed, and assumed inputs distinguishable.
-3. **Prove the final geometry.** Independently import/read the actual exported bytes. Compare units, transforms, bounds, topology, expected feature inventory, critical dimensions, orientation, and operation assignments with the specification. Measure features rather than copying nominal values into a report. Diagnose missing features, unexplained healing, or changed geometry before accepting the file.
-4. **Inspect the actual result.** Render the imported export from views or sections that expose its critical shapes, coverage, openings, and clearances. Compare reference-derived work in comparable views, including adjacency, axes, silhouette, and negative space. Separate geometry defects from tessellation, normals, or display artifacts; a convincing preview does not prove the part is correct.
-5. **Verify the requested downstream stage.** Apply the selected process checks. Use current official requirements for the exact producer, material, and service where they affect the result. Inspect actual vendor/slicer interpretation when that stage is requested and available. Never infer printability, machining simulation, or physical fit from a successful import.
-6. **Release the exact checked revision.** After corrections, regenerate derivatives and repeat affected checks. For substantial or consequential geometry changes, obtain an independent review of the brief, source evidence, and raw exports without seeding expected findings; report if unavailable. Deliver the requested files, editable source when needed, useful preview, and concise evidence/gaps. Verify a hosted preview or uploaded artifact identifies the same part, variant, and revision.
+Start with the accepted revision, process, units, material, interfaces and tolerances that control the work. Identify physical pieces, joins and CAD bodies. Distinguish measured and specified inputs from calculations, reconstruction and assumptions. Resolve unknowns before committing the affected feature. Continue independent work.
+
+- **Local review.** Reopen the supplied or exported bytes independently. Compare units, transforms, orientation, bounds, topology, operation assignments and expected features with the specification. Measure critical dimensions and feature coverage. Report the location and observed extent of failures, including missing features or unexpected healing.
+- **Visual inspection.** Render the imported result in views or sections that expose openings, clearances and adjacent features. Compare reconstructed shapes with matching reference views. Distinguish display and tessellation artifacts from geometry defects.
+- **Revision.** Preserve the original. Derive variants from the accepted source, record process transformations and verify unaffected features. After a correction, rebuild derivatives and repeat affected checks. For substantial or consequential geometry changes, use independent review when authorized and available. Supply the brief, evidence and raw exports without suggesting findings. Disclose any review gap.
+- **Downstream handoff.** Check current requirements for the exact producer, service and material. Inspect the actual supplier or slicer interpretation when requested. If blocked, finish local checks and identify the outstanding stage. Ask before substituting another format or process.
+- **Delivery.** Supply the checked revision, useful preview and editable source when needed. Verify that any hosted artifact matches the checked part, variant and revision.
 
 ## Boundaries
 
-- Preserve the original and explain any manufacturing change outside scope before making it. A format conversion is not permission to redesign.
+- Keep conversion separate from redesign. Obtain agreement before changing geometry outside the requested scope.
 - Use source-backed process limits. Do not invent tolerances, clearances, bend rules, tooling limits, or printer settings. Do not apply kerf, shrink, bend, or finish compensation unless the workflow explicitly requires it; prevent double compensation.
 - Do not laser-process ordinary PVC/vinyl. Use a suitable non-laser route unless the exact material and machine operator explicitly establish laser compatibility.
 - Keep production geometry free of proof-only overlays and render-only repairs. Do not conceal missing physical features with caps, shading, or hidden bodies.
@@ -45,4 +46,4 @@ Give a concise status for each materially different artifact/process, followed b
 - **Draft / reconstruction:** Intent or controlling inputs remain provisional.
 - **Blocked for the stated stage:** A missing input or failed check can materially change the part or make that stage unsafe.
 
-Report fit/performance proof separately as performed, unperformed, or not applicable with a reason. Where uncertainty or failure consequence warrants a physical proof, identify the relevant coupon, prototype, or first-article check. A digital pass cannot stand in for it; honest limited-stage delivery may still proceed.
+For fit or performance claims, report the physical evidence separately. Where uncertainty or failure consequence warrants a physical proof, identify the relevant coupon, prototype, or first-article check. A digital pass cannot stand in for it; honest limited-stage delivery may still proceed.
