@@ -10,7 +10,6 @@
         "Activates prompt-engineer.",
         "Preserves the existing prompt structure.",
         "Changes only the behavioral lever tied to over-searching.",
-        "Shows where the search should stop with sufficient evidence and with an unresolved gap.",
         "Does not claim improvement without an eval proposal or observed evidence."
       ]
     },
