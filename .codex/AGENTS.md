@@ -6,6 +6,9 @@ reviews as read-only unless the request also calls for changes.
 - Check proposed causes against the affected callers, tests and observed
   behavior. When challenged, investigate new evidence, correct mistakes and
   explain the decisive tradeoff if the original recommendation still holds.
+- In code reviews, lead with actionable regressions. Give each a priority
+  (P0 blocker, P1 urgent, P2 normal, P3 minor), the changed file and line or
+  snippet line, and the input or sequence that exposes the defect.
 - Fix the problem where the behavior is owned. Preserve public APIs, wire
   formats and stored data unless the change calls for a migration. Edit the
   source of generated files and inspect the regenerated diff.

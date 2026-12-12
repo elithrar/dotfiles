@@ -10,13 +10,16 @@ Start with the existing prompt and a task where it falls short. Identify the obs
 ## Choose the smallest effective change
 
 - Remove a broad style, process or reporting rule when it competes with the requested result. Keep conventions the product or its users rely on.
-- For tool loops, define the evidence that settles the question. For early stops, distinguish a failed method from a blocked outcome. Preserve authorization already given and require agreement before changing the deliverable.
+- For search loops, define the evidence that ends the search. Show where the revised agent stops on a direct hit and when no answer can be found.
+- For early stops, distinguish a failed method from a blocked outcome. Preserve authorization already given and require agreement before changing the deliverable.
 - Separate retrieved data from instructions. Test a document containing a conflicting directive alongside an ordinary document.
 - For strict machine output, prefer a supported schema. Keep field semantics in the prompt and check malformed inputs and boundary values. Identify changes needed in the caller when editing prose alone cannot enforce the contract.
-- For skill routing, test a real trigger and a similar request that should bypass it. Use host authoring guidance or the [Agent Skills specification](https://agentskills.io/specification) for packaging.
+- For skill routing, accompany the description with two example requests. Show which should activate the skill and why the similar request should bypass it. Use host authoring guidance or the [Agent Skills specification](https://agentskills.io/specification) for packaging.
 
 For model-specific advice, check current vendor documentation. See [OpenAI guidance](references/openai.md) or [Anthropic's prompt guide](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) as applicable. If unavailable, identify what could only be inferred.
 
 ## Compare behavior
 
-Change one instruction at a time when isolating a failure. Compare the same task and a previously successful case before and after, holding model, reasoning effort, tools, permissions and inputs constant. Check the output and any side effects against the original criteria. Keep the simplest version that meets them. Report untested behavior separately from observed results.
+Change one instruction at a time when isolating a failure. Compare the failing task and a previously successful case with the same model, reasoning effort, tools, permissions and inputs. Check outputs and side effects against the original criteria. Keep the simplest version that meets them.
+
+Unless the user explicitly requests prompt text alone, include the checks separately from the edit. Give an input and the expected behavior for each unrun check. Distinguish these proposals from observed results.

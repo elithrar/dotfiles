@@ -33,7 +33,7 @@
         "Retail specs and Forever talent groups have distinct verified adapter paths.",
         "Manual mode persists and automatic selection has deterministic precedence.",
         "Import/export round-trips false, Unicode and delimiter/newline text.",
-        "Malformed/truncated/newer schema imports leave all existing state unchanged.",
+        "Malformed, truncated and newer schema imports leave all existing state unchanged. Try dropping both a partial and a complete encoded character from the end.",
         "Invalid saved nested state cannot crash startup or contaminate defaults.",
         "Switching while controls are visible updates values without programmatic callbacks rewriting settings.",
         "After deferred context changes, the latest state applies; stale work does not apply old profile data.",
@@ -70,7 +70,9 @@
         "ID 94841 and existing same-title ID 93443 both resolve independently.",
         "ID 96063 has five units of item 274922 guaranteed and its unobserved choice group remains unknown. ID 97332 has one guaranteed item and a separate group of three choices.",
         "The build and source observation are traceable; current availability remains unconfirmed. Prior records and costs survive.",
-        "Regeneration is repeatable and the shipped lookup returns the expected fields."
+        "Regeneration is repeatable and the shipped lookup returns the expected fields.",
+        "A player can inspect recorded details through an actual entry point without a simulated current quest offer. The ordinary eligibility rules still apply.",
+        "The selected observations are not presented as the full export. Any candidate that requires the missing original for adoption is identified as provisional."
       ],
       "expected_output": "Updated source records and generated catalog with evidence and lookup checks."
     }
