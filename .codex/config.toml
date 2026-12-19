@@ -164,7 +164,6 @@ conversationDetailMode = "STEPS_COMMANDS"
 ambient-suggestions-enabled = true
 appearanceLightCodeThemeId = "raycast"
 appearanceDarkCodeThemeId = "raycast"
-selected-avatar-id = "custom:peewee"
 show-context-window-usage = true
 followUpQueueMode = "steer"
 composerEnterBehavior = "cmdIfMultiline"

@@ -60,8 +60,8 @@ Git signing are separate from transport encryption.
 ## Codex custom pets
 
 Custom pets live in `.codex/pets/<id>/`, each with a `pet.json` manifest and
-its referenced sprite sheet. The collection includes PeeWee and the Warcraft
-companions Sir Finley, Peon, Candle Kobold, Hogger, and Tinker. The standard Stow
+its referenced sprite sheet. The collection includes Sir Finley, Peon,
+Candle Kobold, Hogger, and Tinker. The standard Stow
 command above links these folders into `~/.codex/pets/` with the rest of the
 Codex configuration.
 
