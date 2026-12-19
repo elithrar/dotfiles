@@ -4,7 +4,7 @@
 
 Extract review frames from the actual encoded atlas or animation that will be delivered. Keep its content hash with the review. Source strips, pre-cleanup renders and old previews cannot prove that the final assembly is correct.
 
-For new-sheet or full-sheet acceptance, inspect every required frame. A focused repair/review can cover the changed rows, adjoining transitions and protected-cell checks; name unreviewed areas instead of implying exhaustive acceptance. Review at native and intended display sizes, enlarging suspicious anatomy/alpha details. If actual display size is unknown, call the reduced-size check a proxy. Include light and dark backgrounds where edge quality matters.
+For full acceptance, inspect every required frame. For a focused review, identify which frames and transitions you inspected. View the whole action at native and intended display sizes. For a dense atlas, inspect the original cells and enlarge the same region in neighboring poses without recentering. Use contrasting backgrounds for edges. Label any substitute display size.
 
 Keep four claims independent: structural validity, perceptual animation quality, published-byte identity, and observed runtime cadence/trigger frequency. Evidence for one does not establish the others. A preview can reproduce frame timing while still differing from how often the app triggers or repeats an action.
 
@@ -13,7 +13,7 @@ Separate:
 - **Visual:** silhouette/face consistency, lawful occlusion, natural weight transfer, readable action, distracting repetition and visible snaps.
 - **Untested:** live triggers, pointer smoothing, blending, cooldowns, device scaling or other behavior not actually observed.
 
-Pixel-difference or alpha-hole metrics nominate inspection areas. They do not establish an anatomical defect, perceptual smoothness or correct gaze by themselves.
+Pixel differences and alpha holes identify places to inspect. A gap between a bent arm and the torso can be correct. For jitter or slipping, use [Registration and contacts](registration.md) to compare independent landmarks against their intended paths. Identify the frame pair, coordinate space, elapsed time and visible consequence. Check a suspect match against the raw frames before proposing a fix.
 
 ## Independent review when it adds evidence
 
@@ -23,7 +23,7 @@ Ask for specific state/frame/transition evidence, the visible consequence, and a
 
 ## Real-duration repeat harness
 
-Record the timing source: verified renderer code/observations or an authoritative runtime contract can establish runtime timing; a bundled preview helper establishes only its authored preview timing unless parity is verified. Label the harness accordingly. Preserve the chosen duration vector, including unequal holds. A PNG alone does not supply timing.
+Record where the timing came from. A static atlas supplies no playback schedule. Preserve each exposure, including unequal holds. Distinguish preview defaults from verified renderer timing and label illustrative gaze sweeps separately from observed pointer behavior.
 
 Reducing movement can make a fixed-duration loop feel quieter without lengthening its period. If the user requires a genuinely slower or longer cycle, verify whether the renderer can change durations or schedule holds. When it cannot, explain that limitation and distinguish the available art-only improvement from the requested timing change.
 
@@ -45,7 +45,7 @@ Record the exact tested frame pairs or sequences, not merely “transitions chec
 
 Follow the same anatomical extremity through these joins, not only each pose's label. For a gait, track hip, knee and ankle/boot ownership and travel; a folded rear foot jumping directly to a forward knee can skip the passing path despite individually valid contact/flight poses. Reallocate the existing frame budget to the missing transition. For a tool action, follow the connected hand/arm/tool trajectory through apex, stroke, contact and return rather than repeating similar low poses around an abrupt reset. Distinguish perceived disappearance from measured cell-edge truncation or ordinary occlusion before choosing a repair.
 
-Compare displacement of the same anatomical landmarks against the per-frame durations, including half-cycle joins and the final wrap. Track supporting feet and recovery paths as well as pose silhouettes: individually plausible poses can hide an abrupt change in distance traveled per unit time. Judge changes relative to character/display scale, action phase and intended acceleration; do not impose universal pixel thresholds or assume uniform speed. Use these measurements to target actual-timing playback review, not to replace it.
+Compare direction and distance per unit time on both sides of a suspect frame, including half-cycle joins and the wrap. A one-frame excursion that immediately reverses on a held part is a jitter candidate. A smooth path with uneven exposure can also stutter. Judge each change against display scale, action phase and intended acceleration. An impact can change speed abruptly. There is no universal pixel threshold.
 
 Check foot contact in the ground’s coordinate system. During stance on a stationary floor, the contact point should stay planted until lift-off or roll onto the toe. For an in-place walk, combine foot travel with the intended character speed before diagnosing slip. If travel speed is unknown, report the observed displacement and timing without claiming runtime slip.
 

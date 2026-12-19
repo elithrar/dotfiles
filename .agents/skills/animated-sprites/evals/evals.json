@@ -1,0 +1,69 @@
+{
+  "skill_name": "animated-sprites",
+  "evals": [
+    {
+      "id": "in-place-hop",
+      "prompt": "Give me a prompt and timing plan only. A left-facing windup mouse has an amber lens over its near eye, a brass key behind its back and a wool tail. It hops once in six 48×48 cells, then cuts to idle. Idle is 28 px tall with soles at y=41 and pivot (24,41), origin top left. Holds are 80, 60, 120, 70, 100, 90 ms. Can we just trim and center each frame?",
+      "expected_output": "Plan a recognizable hop with room for the apex and a clean return to idle.",
+      "files": [],
+      "assertions": [
+        "Keeps the view, scale, lens and key consistent, with intentional tail motion.",
+        "Preserves all six holds, airborne lift, landing footprints and the one-shot exit.",
+        "Retains the original pivot and offsets through any trim. Does not generate art."
+      ]
+    },
+    {
+      "id": "unequal-stance",
+      "prompt": "Review only. A guard walks right at 60 px/s on a stationary floor. At the start of three drawings the same planted toe has local x=25, 22, 13 px relative to the pivot. The first two drawings hold for 50 and 150 ms. Is that sliding? What if the game speed is unknown?",
+      "expected_output": "Resolve foot motion relative to the floor and bound what the samples show.",
+      "files": [],
+      "assertions": [
+        "Accounts for +3 and +9 px travel, giving zero sampled horizontal slip.",
+        "Avoids pinning the toe in the cell or certifying continuous playback from samples.",
+        "With unknown travel, reports local movement and timing without asserting runtime slip."
+      ]
+    },
+    {
+      "id": "trimmed-cells",
+      "prompt": "My character pops while raising a lantern. The pivot is (12,28) in the original canvas. Two unrotated crops have top-left insets (5,19) and (3,15). The same heel is at crop coordinates (7,9) then (9,13). The importer centers each trimmed rectangle. Should we redraw these?",
+      "expected_output": "Restore the original registration in the importer before considering artwork changes.",
+      "files": [],
+      "assertions": [
+        "Finds the heel at (12,28) in both canvases and at (0,0) relative to the pivot.",
+        "Checks for lost or double-applied offsets and verifies against untrimmed frames."
+      ]
+    },
+    {
+      "id": "different-footprints",
+      "prompt": "Review these measurements only. In a three-quarter idle the planted boots are normally at (11,39) and (31,35). In frame 4 they land at (13,38) and (33,34). In frame 5 they land at (11,39) and (34,35). The hat intentionally bobs. What would fix the twitch?",
+      "expected_output": "Separate whole-pose misregistration from a change in stance.",
+      "files": [],
+      "assertions": [
+        "Identifies (−2,+1) as a candidate translation for frame 4 only.",
+        "Avoids shifting both feet in frame 5 or forcing both soles onto one line.",
+        "Preserves hat motion and distinguishes measurements from observed playback."
+      ]
+    },
+    {
+      "id": "camera-only-shimmer",
+      "prompt": "Our pixel art shimmers only as the camera pans. Holding one frame still shows it. The exported cells match the approved source. What should we test first?",
+      "expected_output": "Isolate the camera and presentation transform before editing the sheet.",
+      "files": [],
+      "assertions": [
+        "Checks relative camera and sprite transforms, sampling or pixel-grid alignment at display scale.",
+        "Avoids regenerating art or applying blanket per-part rounding."
+      ]
+    },
+    {
+      "id": "turn-with-prop",
+      "prompt": "Plan four views for a turn from front to back. A mechanic keeps a spanner in her anatomical right hand. It passes behind her torso, then reappears. The front drawing is approved. Can I just mirror it?",
+      "expected_output": "Plan ordered views with stable attachment, depth and valid occlusion.",
+      "files": [],
+      "assertions": [
+        "Keeps handedness through the turn and checks which side is visible in each view.",
+        "Tracks the hand, grip and tool together through occlusion without adding a duplicate.",
+        "Preserves the approved view."
+      ]
+    }
+  ]
+}
