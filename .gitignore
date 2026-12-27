@@ -24,11 +24,6 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
-# OpenCode plugin dependencies and runtime data
-.opencode/node_modules/
-.opencode/bun.lock
-.opencode/worktrees/
-
 # Claude Code local settings
 .claude/settings.local.json
 
@@ -83,7 +78,6 @@ Temporary Items
 
 # Zsh completion dump
 .zcompdump*
-.config/opencode/node_modules
 .config/opencode/service.json
 
 # Pi agent runtime sessions
