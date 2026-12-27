@@ -38,6 +38,13 @@ Use [GNU Stow](https://www.gnu.org/software/stow/manual/stow.html) to automatica
 stow --dir="${HOME}/repos/dotfiles" --target="${HOME}" .
 ```
 
+### OpenCode
+
+`install.sh` installs OpenCode with Homebrew. On macOS it also installs
+`~/Library/LaunchAgents/com.questionableservices.opencode.plist` to run
+`opencode service start` at login. Check the server with `opencode service status`.
+Remote access is opt-in per machine with `opencode pair --remote`.
+
 ### SSH keys and key exchange
 
 Run `bash install.sh --ssh-only` to update SSH without installing packages

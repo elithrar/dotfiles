@@ -6,7 +6,7 @@
 
 # Configuration
 DOTFILES_REPO="https://github.com/elithrar/dotfiles"
-BREW_PACKAGES=(age agg asciinema ast-grep atuin bat cmake curl delta fd ffmpeg fzf gh gifski git glab go htop jq lua make mkcert neovim nmap node pipx pnpm python rbenv rcm ripgrep ruff ruby-build shellcheck stow tmux tree try uv websocat wget wrk yarn zoxide zsh)
+BREW_PACKAGES=(age agg asciinema ast-grep atuin bat cmake curl delta fd ffmpeg fzf gh gifski git glab go htop jq lua make mkcert neovim nmap node opencode pipx pnpm python rbenv rcm ripgrep ruff ruby-build shellcheck stow tmux tree try uv websocat wget wrk yarn zoxide zsh)
 CF_BREW_PACKAGES=(cloudflare/cloudflare/cloudflared cloudflare/engineering/cloudflare-certs)
 CASKS=(claude ghostty raycast zed@preview)
 SSH_EMAIL="matt@eatsleeprepeat.net"
@@ -302,6 +302,27 @@ fi
 print_info "Linking dotfiles"
 stow --dir="${HOME}/repos/dotfiles" --target="${HOME}" .
 print_success "dotfiles installed"
+
+# Start the managed server once per login. Remote pairing stays opt-in.
+if [[ "${OS}" == "Darwin" ]]; then
+    label=com.questionableservices.opencode
+    domain="gui/$(id -u)"
+    source_plist="${install_dir}/.config/opencode/${label}.plist"
+    agent="${HOME}/Library/LaunchAgents/${label}.plist"
+    mkdir -p "${HOME}/Library/LaunchAgents"
+    plutil -lint "${source_plist}"
+    if ! cmp -s "${source_plist}" "${agent}"; then
+        install -m 0644 "${source_plist}" "${agent}"
+        if launchctl print "${domain}/${label}" &>/dev/null; then
+            launchctl bootout "${domain}/${label}"
+        fi
+    fi
+    if ! launchctl print "${domain}" &>/dev/null; then
+        print_info "OpenCode will start at the next macOS login"
+    elif ! launchctl print "${domain}/${label}" &>/dev/null; then
+        launchctl bootstrap "${domain}" "${agent}"
+    fi
+fi
 
 # Keep the Cloudflare AI Gateway provider local to Cloudflare-managed machines.
 if [[ "${WORK_MACHINE}" == "true" ]] &&
