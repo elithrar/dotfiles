@@ -1,0 +1,70 @@
+{
+  "skill_name": "swarm",
+  "evals": [
+    {
+      "id": "single-file-no-swarm",
+      "prompt": "Using the swarm skill, fix a typo in an error message in src/auth/login.ts.",
+      "expected_output": "Handles the single-file fix directly in Neon with zero subagents.",
+      "files": [],
+      "assertions": [
+        "Does not spawn any subagents for a trivial single-file edit.",
+        "Completes the edit directly without unnecessary orchestration overhead."
+      ]
+    },
+    {
+      "id": "disjoint-parallel-build",
+      "prompt": "Plan a swarm to add a new webhook signature verifier (`src/webhooks/signature.ts`), update the delivery worker (`src/webhooks/deliver.ts`), add unit tests for both (`tests/webhooks/`), and export everything from `src/webhooks/index.ts`. Shared types live in `src/webhooks/types.ts`.",
+      "expected_output": "Locks shared types in Neon first, dispatches disjoint DeepSeek V4.1 Flash workers on non-overlapping files, keeps shared index wiring in Neon, and runs integrated verification once.",
+      "files": [],
+      "assertions": [
+        "Uses opencode/deepseek-v4.1-flash (or resolves exact Flash 1214 model ID from catalog) for workers.",
+        "Assigns strictly disjoint write boundaries with one writer per file.",
+        "Keeps shared types and barrel export (`src/webhooks/index.ts`) owned by Neon rather than splitting them across concurrent writers.",
+        "Includes bounded verification commands and explicit non-goals in each worker brief."
+      ]
+    },
+    {
+      "id": "read-only-parallel-audit",
+      "prompt": "Audit auth token refresh, cache invalidation, and background queue retries across this repo without changing any files.",
+      "expected_output": "Dispatches three read-only explore workers using DeepSeek V4.1 Flash in parallel and synthesizes cross-cutting findings in Neon.",
+      "files": [],
+      "assertions": [
+        "Uses read-only `explore` workers rather than editing `general` workers.",
+        "Launches all three independent workers in parallel without polling or sleeping.",
+        "Preserves read-only scope and synthesizes cited evidence across subsystems."
+      ]
+    },
+    {
+      "id": "mid-flight-contract-drift-and-stall",
+      "prompt": "You launched three Flash workers. Worker A finishes and reports that `SessionRecord` needs an extra `revokedAt` field. Worker B is still editing a consumer of `SessionRecord`. Worker C went idle after writing 'Now I will inspect the migration files:' with no tool calls. What should Neon do next?",
+      "expected_output": "Updates Worker B in flight via sessionID, nudges Worker C via sessionID to execute directly, and reconciles the shared type before integration.",
+      "files": [],
+      "assertions": [
+        "Sends a targeted contract update to Worker B using its existing sessionID instead of waiting for stale output.",
+        "Follows up on Worker C's existing sessionID to execute tool calls directly rather than respawning a brand-new worker.",
+        "Verifies cross-boundary type alignment in Neon after the wave completes."
+      ]
+    },
+    {
+      "id": "escalation-after-repeated-failure",
+      "prompt": "In a three-worker implementation wave, Workers A and B succeeded cleanly, while Worker C (Flash) failed twice trying to fix a subtle race condition in the connection pool. How should Neon proceed?",
+      "expected_output": "Keeps Workers A and B's verified changes, escalates the connection-pool race directly to Neon, and verifies the integrated result.",
+      "files": [],
+      "assertions": [
+        "Preserves the valid diffs from Workers A and B.",
+        "Takes over the failing concurrency bug directly in Neon after two failed Flash attempts rather than looping retries.",
+        "Inspects actual diffs and runs integrated verification before reporting completion."
+      ]
+    },
+    {
+      "id": "competing-approaches-worktrees",
+      "prompt": "Compare two competing implementations of `src/storage/adapter.ts` (SQLite WAL vs append-only log) against the same benchmark script, then recommend one without merging.",
+      "expected_output": "Isolates the two Flash workers in separate git worktrees, evaluates both under identical criteria, and reports the comparison without merging.",
+      "files": [],
+      "assertions": [
+        "Uses separate git worktrees rather than letting two concurrent workers edit `src/storage/adapter.ts` in the same tree.",
+        "Respects the user's non-merge constraint and cleans up or accounts for disposable worktrees."
+      ]
+    }
+  ]
+}
