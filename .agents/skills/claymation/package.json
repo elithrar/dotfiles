@@ -1,0 +1,10 @@
+{
+  "name": "claymation-render",
+  "private": true,
+  "type": "module",
+  "description": "Headless renderer for the claymation skill: stills, contact sheets, MP4, WebP and GIF with no browser.",
+  "scripts": { "render": "node scripts/render.mjs" },
+  "dependencies": { "gl": "10.0.0-rc.1", "pngjs": "^7.0.0", "three": "0.162.0" },
+  "allowScripts": { "gl": true },
+  "engines": { "node": ">=22" }
+}
