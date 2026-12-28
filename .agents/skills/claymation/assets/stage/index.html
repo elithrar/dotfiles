@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clay stage</title>
+  <!-- Serve this folder over http (file:// blocks modules): npx serve .  or  python3 -m http.server
+       Then open  /stage/?scene=../scenes/lily-pond.js   Options: &t=1.5 (hold one frame)  &fps=8  &light=golden
+       &orbit (drag to look around)  &nolens  &ui=0 (hide the button)
+       &poster=picture.jpg (shown while the clay is sculpted; same site only). Keys: space pause, s save a PNG. -->
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
+    } }
+  </script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #ead2bd; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+    /* The scene's own picture stands in until the first live frame, so nobody waits in front of an empty page. */
+    #poster { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .waiting canvas { opacity: 0; } .waiting.posed #note { inset: auto auto 22px 22px; background: #fff8f0; padding: 9px 15px; }
+    #note { position: fixed; inset: 0; display: grid; place-items: center; font: 500 15px/1.4 ui-rounded, system-ui, sans-serif;
+            color: #6b4e3d; letter-spacing: .02em; pointer-events: none; transition: opacity .4s; }
+    #play { position: fixed; right: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0;
+            background: #fff8f0cc; color: #6b4e3d; font-size: 16px; cursor: pointer; opacity: .55; transition: opacity .2s; }
+    #play:hover, #play:focus-visible { opacity: 1; }
+  </style>
+</head>
+<body class="waiting">
+  <img id="poster" alt="" hidden>
+  <div id="note">Rolling the clay…</div>
+  <button id="play" type="button" aria-label="Pause" hidden>❚❚</button>
+  <script type="module">
+    import { mountStage } from './stage.js';
+    const q = new URLSearchParams(location.search);
+    const poster = document.getElementById('poster'), picture = q.has('poster') && URL.canParse(q.get('poster'), location.href) && new URL(q.get('poster'), location.href);
+    if (picture && picture.origin === location.origin) {
+      // Sculpting holds the page still, so the picture has to be up before it starts. A slow one is not waited for.
+      poster.src = picture.href;
+      await Promise.race([poster.decode().then(() => { poster.hidden = false; document.body.classList.add('posed'); }, () => {}), new Promise((r) => setTimeout(r, 1500))]);
+    }
+    mountStage({ scene: q.get('scene') || '../scenes/lily-pond.js', params: q,
+                 note: document.getElementById('note'), button: document.getElementById('play') })
+      .then(() => { document.body.classList.remove('waiting'); poster.remove(); })
+      .catch((e) => { document.getElementById('note').textContent = 'Could not load the scene: ' + e.message; console.error(e); });
+  </script>
+</body>
+</html>
