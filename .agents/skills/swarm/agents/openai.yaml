@@ -1,0 +1,4 @@
+interface:
+  display_name: "Swarm"
+  short_description: "Orchestrate parallel DeepSeek Flash subagents with Neon"
+  default_prompt: "Use $swarm to decompose this task, coordinate DeepSeek V4.1 Flash workers in parallel, and integrate the verified result."
